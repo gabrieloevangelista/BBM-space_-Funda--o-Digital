@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet"><style>body{margin:0;background:#f0eee9;font-family:system-ui,sans-serif}a{color:#2a78d6}a:hover{color:#1a5cb0}.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}.dv-opts{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}.dv-next{margin:22px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5)}
+.wf{width:340px;font-family:'Patrick Hand',cursive;color:#1d1d1d;font-size:14px;line-height:1.25}
+.wf .s{padding:14px 16px;border-bottom:1.5px dashed #c8c4bc}
+.wf .s:last-child{border-bottom:0}
+.wf h4{margin:0 0 6px;font-size:17px;font-weight:400}
+.wf .big{font-size:24px;line-height:1.05;margin:0 0 6px}
+.wf .huge{font-size:30px;line-height:1;margin:0 0 8px}
+.wf .sm{font-size:12px;color:#666}
+.wf .note{font-size:11.5px;color:#d22;line-height:1.3}
+.wf .btn{display:inline-block;border:1.5px solid #1d1d1d;background:#1d1d1d;color:#fff;padding:3px 14px;font-size:13px}
+.wf .btn.o{background:#fff;color:#1d1d1d}
+.wf .box{border:1.5px solid #1d1d1d;background:linear-gradient(45deg,transparent calc(50% - .75px),#999 calc(50% - .75px) calc(50% + .75px),transparent calc(50% + .75px)),linear-gradient(-45deg,transparent calc(50% - .75px),#999 calc(50% - .75px) calc(50% + .75px),transparent calc(50% + .75px));display:flex;align-items:center;justify-content:center;color:#777;font-size:12px}
+.wf .row{display:flex;gap:8px}
+.wf .col{flex:1;border:1.5px solid #1d1d1d;padding:8px}
+.wf .dark{background:#232323;color:#eee}
+.wf .dark .col,.wf .dark .box{border-color:#eee}
+.wf .dark .sm{color:#aaa}
+.wf .dark .btn{background:#d22;border-color:#d22}
+.wf .bar{height:12px;border:1.5px solid currentColor;display:flex;align-items:center;padding:1px 3px;gap:2px}
+.wf .bar i{width:5px;height:7px;background:#d22}
+.wf .navr{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.wf .tag{display:inline-block;border:1.2px solid #1d1d1d;padding:1px 8px;font-size:11.5px;margin:2px 3px 2px 0}
+.wf .hud{position:relative;padding:10px}
+.wf .hud::before,.wf .hud::after{content:"";position:absolute;width:14px;height:14px;border:2px solid #d22}
+.wf .hud::before{top:0;left:0;border-right:0;border-bottom:0}
+.wf .hud::after{bottom:0;right:0;border-left:0;border-top:0}
+.wf .strike{text-decoration:line-through;color:#999}
+.wf .rail{display:flex;gap:10px}
+.wf .railbar{width:10px;border:1.5px solid #1d1d1d;display:flex;flex-direction:column}
+.wf .railbar i{flex:1;border-bottom:1.5px solid #1d1d1d}
+.wf .railbar i.on{background:#d22}
+.wf .railbar i:last-child{border-bottom:0}
+.wf ul{margin:4px 0;padding-left:18px}
+.wf li{margin:2px 0}
+</style></helmet>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">BBM space — 4 estruturas de Home (site multi-página) + mapa do site</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a"><div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Painel de Missão — hero escuro estilo HUD</div><div class="dv-card wf">
+<div class="s dark"><div class="navr"><b>BBM space</b><span>Método · Serviços · Sobre · <span style="border:1.2px solid #d22;padding:0 6px;color:#d22">Aplicar</span></span></div></div>
+<div class="s dark"><div class="hud"><div class="sm">// SOLUÇÕES DIGITAIS PARA SUA EMPRESA</div><p class="huge">Antes do marketing, vem a base.</p><p class="sm">Estruturamos o posicionamento da sua marca pra você conquistar o cliente certo — não o curioso.</p><span class="btn">Iniciar aplicação →</span></div><div style="margin-top:10px"><div class="sm">BASE DA MARCA</div><div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="sm" style="margin-left:auto">70%</span></div></div><p class="note">↑ barra de progresso = metáfora visual do método</p></div>
+<div class="s"><h4>O problema</h4><div class="row"><div class="col"><b class="strike">Muitos clientes</b><p class="sm">curiosos que tomam seu tempo e não fecham</p></div><div class="col" style="border-color:#d22"><b>O cliente certo</b><p class="sm">pronto pra comprar, no preço certo</p></div></div></div>
+<div class="s"><h4>Mecanismo: BBM — coloque sua marca no mundo</h4><div class="row"><div class="col">01 BASE<p class="sm">diagnóstico + posicionamento</p></div><div class="col">02 MARCA<p class="sm">identidade + presença</p></div><div class="col">03 MUNDO<p class="sm">tráfego + conteúdo</p></div></div></div>
+<div class="s"><h4>Serviços</h4><span class="tag">Posicionamento</span><span class="tag">Branding</span><span class="tag">Sites & landing pages</span><span class="tag">Tráfego pago</span><span class="tag">Conteúdo</span><p class="note">cards linkam pra página Serviços</p></div>
+<div class="s"><div class="row"><div class="box" style="width:70px;height:70px">foto</div><div><h4>Gabriel Evangelista</h4><p class="sm">2 linhas de bio + link pra página Sobre</p></div></div></div>
+<div class="s dark" style="text-align:center"><p class="big">Sua marca merece o cliente certo.</p><span class="btn">Preencher aplicação</span></div>
+<div class="s sm"><div class="navr"><span>WhatsApp · Instagram · e-mail</span><span>BBM space</span></div></div>
+</div></div>
+
+<div class="dv-opt" id="1b"><div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Editorial 01–05 — claro, tipografia gigante, numerado</div><div class="dv-card wf">
+<div class="s"><div class="navr"><b>BBM space</b><span>01 02 03 04 · Aplicar</span></div></div>
+<div class="s"><div class="sm">( 01 ) — MANIFESTO</div><p class="huge">Não queremos que você conquiste muitos clientes.</p><p class="big" style="color:#d22">Queremos que conquiste o cliente certo.</p><span class="btn o">Como funciona ↓</span> <span class="btn">Aplicar</span></div>
+<div class="s"><div class="sm">( 02 ) — POR QUE A BASE</div><p>Marketing sem base = dinheiro queimado atraindo curiosos. Texto didático curto explicando a lógica.</p><ul class="sm"><li>3 bullets: economia, posicionamento, cliente certo</li></ul></div>
+<div class="s"><div class="sm">( 03 ) — O MÉTODO BBM</div><div class="rail"><div class="railbar"><i class="on"></i><i></i><i></i></div><div><b>Base</b><p class="sm">diagnóstico e posicionamento</p><b>Marca</b><p class="sm">identidade e presença digital</p><b>Mundo</b><p class="sm">marketing pro público certo</p></div></div><p class="note">timeline vertical, ancora a narrativa</p></div>
+<div class="s"><div class="sm">( 04 ) — SERVIÇOS</div><div class="navr" style="border-bottom:1.2px solid #1d1d1d;padding:4px 0"><span>Posicionamento & estratégia</span><span>→</span></div><div class="navr" style="border-bottom:1.2px solid #1d1d1d;padding:4px 0"><span>Identidade visual</span><span>→</span></div><div class="navr" style="border-bottom:1.2px solid #1d1d1d;padding:4px 0"><span>Sites & landing pages</span><span>→</span></div><div class="navr" style="border-bottom:1.2px solid #1d1d1d;padding:4px 0"><span>Tráfego pago</span><span>→</span></div><div class="navr" style="padding:4px 0"><span>Social media & conteúdo</span><span>→</span></div></div>
+<div class="s"><div class="sm">( 05 ) — APLICAÇÃO</div><p class="big">Sua empresa está pronta pra base?</p><div class="col sm" style="margin-bottom:6px">nome · empresa · faturamento · desafio</div><span class="btn">Enviar aplicação</span><p class="note">form curto embutido na home (filtra curiosos)</p></div>
+<div class="s sm"><div class="navr"><span>@gabrieloevangelista</span><span>WhatsApp · e-mail</span></div></div>
+</div></div>
+
+<div class="dv-opt" id="1c"><div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Sequência de Lançamento — narrativa de scroll em fases</div><div class="dv-card wf">
+<div class="s dark"><div class="navr"><b>BBM space</b><span>menu ☰</span></div><div style="text-align:center;padding:18px 0 8px"><div class="sm">T-MINUS: SUA MARCA</div><p class="huge">Todo lançamento começa na base.</p><p class="sm">Soluções digitais para sua empresa</p><span class="btn">Iniciar sequência ↓</span></div><p class="note">scroll = "contagem regressiva"; cada fase avança a barra lateral</p></div>
+<div class="s"><div class="rail"><div class="railbar"><i class="on"></i><i></i><i></i><i></i></div><div><div class="sm">FASE 01 — DIAGNÓSTICO</div><p>Onde sua marca está hoje? Por que o marketing atual atrai o cliente errado.</p><div class="box" style="height:56px;width:100%">ilustração/dado</div></div></div></div>
+<div class="s"><div class="rail"><div class="railbar"><i class="on"></i><i class="on"></i><i></i><i></i></div><div><div class="sm">FASE 02 — BASE & POSICIONAMENTO</div><p>Construímos o alicerce: promessa, diferencial, mensagem.</p></div></div></div>
+<div class="s"><div class="rail"><div class="railbar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div><div class="sm">FASE 03 — PRESENÇA</div><p>Identidade, site, conteúdo — a marca ganha corpo.</p></div></div></div>
+<div class="s"><div class="rail"><div class="railbar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div><div class="sm">FASE 04 — LANÇAMENTO</div><p>Tráfego e marketing mirando só o cliente certo.</p></div></div></div>
+<div class="s dark" style="text-align:center"><div class="sm">SISTEMAS PRONTOS. AUTORIZAR LANÇAMENTO?</div><p class="big">Aplique para trabalhar com a BBM space</p><span class="btn">Aplicar agora</span></div>
+<div class="s sm"><div class="navr"><span>Serviços · Sobre · Contato</span><span>redes</span></div></div>
+</div></div>
+
+<div class="dv-opt" id="1d"><div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Manifesto Split — comparação curioso × certo como hero</div><div class="dv-card wf">
+<div class="s"><div class="navr"><b>BBM space</b><span>Serviços · Sobre · Contato</span></div></div>
+<div class="s" style="padding:0"><div class="row" style="gap:0"><div style="flex:1;padding:14px;border-right:1.5px dashed #c8c4bc"><div class="sm">O QUE TODA AGÊNCIA VENDE</div><p class="big strike">Mais clientes</p><p class="sm">volume, curiosos, energia gasta</p></div><div class="dark" style="flex:1;padding:14px"><div class="sm" style="color:#d22">O QUE A BBM ENTREGA</div><p class="big">O cliente certo</p><p class="sm">base sólida, posicionamento, economia</p></div></div><p class="note" style="padding:6px 14px">hero dividido ao meio = contraste imediato</p></div>
+<div class="s"><h4>Manifesto (didático)</h4><p class="sm">3-4 parágrafos curtos: por que base antes do marketing, como isso economiza dinheiro, o que é nível de consciência do público.</p></div>
+<div class="s"><h4>Método BBM — coloque sua marca no mundo</h4><div class="row"><div class="col">B<p class="sm">Base</p></div><div class="col">B<p class="sm">Brand</p></div><div class="col">M<p class="sm">Mundo</p></div></div><p class="note">sigla do nome vira o método</p></div>
+<div class="s"><h4>Serviços (abas)</h4><div><span class="tag" style="background:#1d1d1d;color:#fff">Estratégia</span><span class="tag">Branding</span><span class="tag">Sites</span><span class="tag">Tráfego</span><span class="tag">Conteúdo</span></div><div class="col sm" style="margin-top:6px">painel da aba ativa: descrição + entregáveis + CTA</div></div>
+<div class="s"><h4>Quem guia a missão</h4><div class="row"><div class="box" style="width:64px;height:64px">foto</div><div class="sm">Gabriel Evangelista — bio curta + @gabrieloevangelista</div></div></div>
+<div class="s dark"><p class="big">Aplicação — 4 perguntas, 2 minutos.</p><div class="col sm" style="border-color:#eee;margin-bottom:6px">mini-form: nome · empresa · momento · objetivo</div><span class="btn">Enviar</span></div>
+<div class="s sm"><div class="navr"><span>WhatsApp · Instagram · e-mail</span><span>© BBM space</span></div></div>
+</div></div>
+
+<div class="dv-opt" id="1e"><div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Mapa do site (vale pra qualquer opção)</div><div class="dv-card wf" style="width:300px">
+<div class="s"><h4 style="text-align:center">HOME</h4><p class="sm" style="text-align:center">estrutura escolhida acima</p></div>
+<div class="s"><div class="row"><div class="col"><b>Serviços</b><ul class="sm"><li>5 serviços detalhados</li><li>entregáveis por serviço</li><li>CTA aplicar</li></ul></div><div class="col"><b>Sobre</b><ul class="sm"><li>história + missão</li><li>foto do fundador (discreta)</li><li>filosofia BBM</li></ul></div></div></div>
+<div class="s"><div class="row"><div class="col"><b>Contato / Aplicação</b><ul class="sm"><li>formulário completo</li><li>WhatsApp · Instagram · e-mail</li></ul></div></div><p class="note">form de aplicação = filtro do cliente certo: perguntas de qualificação</p></div>
+</div></div>
+
+</div>
+<p class="dv-next">Próximos passos: "gostei da <a class="dv-oid" href="#1a">1a</a>, faz em alta fidelidade" · "mistura o hero da <a class="dv-oid" href="#1d">1d</a> com as fases da <a class="dv-oid" href="#1c">1c</a>" · "quero ver o wireframe das páginas internas"</p>
+</section>
+
+</x-dc>
+</body>
+</html>

@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "support.js",
+    "BBM Aplicacao.dc.html",
+    "BBM Home.dc.html",
+    "BBM Wireframes.dc.html",
   ]),
 ]);
 

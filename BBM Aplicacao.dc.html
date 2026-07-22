@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#0B0B0C;font-family:'Space Grotesk',sans-serif}a{color:#E8232B;text-decoration:none}a:hover{color:#ff4d54}::selection{background:#E8232B;color:#fff}input,textarea{outline:none}</style></helmet>
+
+<div style="background:#0B0B0C;color:#F5F4F0;min-height:100vh" data-screen-label="Aplicação">
+
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:22px 48px;border-bottom:1px solid rgba(245,244,240,.12);max-width:1280px;margin:0 auto;box-sizing:border-box">
+  <a href="BBM%20Home.dc.html" style="display:flex;align-items:baseline;gap:2px;font-weight:700;font-size:20px;letter-spacing:.02em;color:#F5F4F0" style-hover="color:#F5F4F0">BBM<span style="color:#E8232B;font-weight:500">space</span></a>
+  <a href="BBM%20Home.dc.html" style="font-size:14px;color:rgba(245,244,240,.7)" style-hover="color:#E8232B">← Voltar ao site</a>
+</nav>
+
+<div style="max-width:760px;margin:0 auto;padding:72px 32px 110px;box-sizing:border-box">
+
+  <div style="font-size:13px;letter-spacing:.28em;color:#E8232B;text-transform:uppercase;margin-bottom:16px">// Aplicação</div>
+  <h1 style="margin:0 0 14px;font-size:44px;line-height:1.05;font-weight:700;letter-spacing:-.02em;text-wrap:balance">Diagnóstico da base da sua marca</h1>
+  <p style="margin:0 0 44px;font-size:17px;line-height:1.6;color:rgba(245,244,240,.65);text-wrap:pretty">Este formulário é um filtro. Ele garante que a gente dedique energia apenas a empresas prontas pra construir a base. Leva 2 minutos.</p>
+
+  <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12.5px;letter-spacing:.2em;color:rgba(245,244,240,.55)">
+    <span>{{ stepLabel }}</span><span style="color:#E8232B;font-weight:500">{{ stepPct }}</span>
+  </div>
+  <div style="border:1px solid rgba(245,244,240,.3);padding:3px;display:flex;gap:3px;margin-bottom:40px" aria-hidden="true">
+    <sc-for list="{{ stepSegs }}" as="g" hint-placeholder-count="3">
+      <span style="height:10px;flex:1;background:{{ g.bg }}"></span>
+    </sc-for>
+  </div>
+
+  <div style="position:relative;border:1px solid rgba(245,244,240,.16);background:rgba(245,244,240,.03);padding:42px 40px">
+    <div style="position:absolute;top:-1px;left:-1px;width:16px;height:16px;border-top:2px solid #E8232B;border-left:2px solid #E8232B"></div>
+    <div style="position:absolute;bottom:-1px;right:-1px;width:16px;height:16px;border-bottom:2px solid #E8232B;border-right:2px solid #E8232B"></div>
+
+    <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+      <div style="font-size:12px;letter-spacing:.24em;color:rgba(245,244,240,.5);margin-bottom:28px">ETAPA 01 / IDENTIFICAÇÃO</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+        <div style="grid-column:1/-1;display:flex;flex-direction:column;gap:8px">
+          <label style="font-size:12.5px;letter-spacing:.14em;color:rgba(245,244,240,.7)">SEU NOME *</label>
+          <input value="{{ f.nome }}" onChange="{{ setNome }}" placeholder="Nome completo" style="background:rgba(245,244,240,.05);border:1px solid rgba(245,244,240,.25);color:#F5F4F0;padding:14px 16px;font-size:16px;font-family:inherit;width:100%;box-sizing:border-box" style-focus="border-color:#E8232B">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label style="font-size:12.5px;letter-spacing:.14em;color:rgba(245,244,240,.7)">EMPRESA / MARCA *</label>
+          <input value="{{ f.empresa }}" onChange="{{ setEmpresa }}" placeholder="Nome da empresa" style="background:rgba(245,244,240,.05);border:1px solid rgba(245,244,240,.25);color:#F5F4F0;padding:14px 16px;font-size:16px;font-family:inherit;width:100%;box-sizing:border-box" style-focus="border-color:#E8232B">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label style="font-size:12.5px;letter-spacing:.14em;color:rgba(245,244,240,.7)">SEGMENTO</label>
+          <input value="{{ f.segmento }}" onChange="{{ setSegmento }}" placeholder="Ex.: clínica, moda, serviços" style="background:rgba(245,244,240,.05);border:1px solid rgba(245,244,240,.25);color:#F5F4F0;padding:14px 16px;font-size:16px;font-family:inherit;width:100%;box-sizing:border-box" style-focus="border-color:#E8232B">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label style="font-size:12.5px;letter-spacing:.14em;color:rgba(245,244,240,.7)">WHATSAPP *</label>
+          <input value="{{ f.whatsapp }}" onChange="{{ setWhatsapp }}" placeholder="(00) 00000-0000" style="background:rgba(245,244,240,.05);border:1px solid rgba(245,244,240,.25);color:#F5F4F0;padding:14px 16px;font-size:16px;font-family:inherit;width:100%;box-sizing:border-box" style-focus="border-color:#E8232B">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label style="font-size:12.5px;letter-spacing:.14em;color:rgba(245,244,240,.7)">INSTAGRAM OU SITE</label>
+          <input value="{{ f.instagram }}" onChange="{{ setInstagram }}" placeholder="@suamarca" style="background:rgba(245,244,240,.05);border:1px solid rgba(245,244,240,.25);color:#F5F4F0;padding:14px 16px;font-size:16px;font-family:inherit;width:100%;box-sizing:border-box" style-focus="border-color:#E8232B">
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:12px;letter-spacing:.24em;color:rgba(245,244,240,.5);margin-bottom:28px">ETAPA 02 / DIAGNÓSTICO</div>
+      <div style="font-size:12.5px;letter-spacing:.14em;color:rgba(245,244,240,.7);margin-bottom:12px">MOMENTO ATUAL DA SUA MARCA *</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:30px">
+        <sc-for list="{{ momentoOpts }}" as="o" hint-placeholder-count="3">
+          <div onClick="{{ o.pick }}" style="cursor:pointer;border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }};padding:16px 18px;font-size:15.5px;line-height:1.4" style-hover="border-color:#E8232B">{{ o.label }}</div>
+        </sc-for>
+      </div>
+      <div style="font-size:12.5px;letter-spacing:.14em;color:rgba(245,244,240,.7);margin-bottom:12px">FATURAMENTO MENSAL *</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">
+        <sc-for list="{{ faturamentoOpts }}" as="o" hint-placeholder-count="4">
+          <div onClick="{{ o.pick }}" style="cursor:pointer;border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }};padding:11px 18px;font-size:14.5px" style-hover="border-color:#E8232B">{{ o.label }}</div>
+        </sc-for>
+      </div>
+      <div style="font-size:12.5px;letter-spacing:.14em;color:rgba(245,244,240,.7);margin-bottom:12px">INVESTIMENTO ATUAL EM MARKETING</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{ investimentoOpts }}" as="o" hint-placeholder-count="3">
+          <div onClick="{{ o.pick }}" style="cursor:pointer;border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }};padding:11px 18px;font-size:14.5px" style-hover="border-color:#E8232B">{{ o.label }}</div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:12px;letter-spacing:.24em;color:rgba(245,244,240,.5);margin-bottom:28px">ETAPA 03 / MISSÃO</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:30px">
+        <label style="font-size:12.5px;letter-spacing:.14em;color:rgba(245,244,240,.7)">QUAL O PRINCIPAL DESAFIO DA SUA MARCA HOJE? *</label>
+        <textarea value="{{ f.desafio }}" onChange="{{ setDesafio }}" rows="4" placeholder="Escreva com suas palavras" style="background:rgba(245,244,240,.05);border:1px solid rgba(245,244,240,.25);color:#F5F4F0;padding:14px 16px;font-size:16px;font-family:inherit;width:100%;box-sizing:border-box;resize:vertical" style-focus="border-color:#E8232B"></textarea>
+      </div>
+      <div style="font-size:12.5px;letter-spacing:.14em;color:rgba(245,244,240,.7);margin-bottom:12px">QUANDO QUER COMEÇAR? *</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{ inicioOpts }}" as="o" hint-placeholder-count="3">
+          <div onClick="{{ o.pick }}" style="cursor:pointer;border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }};padding:11px 18px;font-size:14.5px" style-hover="border-color:#E8232B">{{ o.label }}</div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:40px;padding-top:26px;border-top:1px dashed rgba(245,244,240,.18)">
+      <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ back }}" style="background:none;border:1px solid rgba(245,244,240,.3);color:#F5F4F0;padding:13px 26px;font-size:15px;font-family:inherit;cursor:pointer" style-hover="border-color:#F5F4F0">← Voltar</button>
+      </sc-if>
+      <sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><span></span></sc-if>
+      <button onClick="{{ next }}" style="background:#E8232B;border:none;color:#fff;padding:14px 34px;font-size:16px;font-weight:500;font-family:inherit;cursor:pointer;letter-spacing:.02em" style-hover="background:#ff4d54">{{ nextLabel }}</button>
+    </div>
+    <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:14px;font-size:13.5px;color:#ff4d54">{{ errorMsg }}</div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+    <div style="position:relative;border:1px solid rgba(245,244,240,.16);background:rgba(245,244,240,.03);padding:52px 44px;text-align:center">
+      <div style="position:absolute;top:-1px;left:-1px;width:16px;height:16px;border-top:2px solid #E8232B;border-left:2px solid #E8232B"></div>
+      <div style="position:absolute;bottom:-1px;right:-1px;width:16px;height:16px;border-bottom:2px solid #E8232B;border-right:2px solid #E8232B"></div>
+      <div style="font-size:12px;letter-spacing:.28em;color:#E8232B;margin-bottom:18px">APLICAÇÃO REGISTRADA</div>
+      <h2 style="margin:0 0 16px;font-size:32px;font-weight:700;letter-spacing:-.01em">Recebido, {{ firstName }}.</h2>
+      <p style="margin:0 auto 34px;font-size:16.5px;line-height:1.6;color:rgba(245,244,240,.65);max-width:460px">Envie sua aplicação por um dos canais abaixo. Se o perfil da sua empresa se encaixar, respondemos em até 24h úteis com o próximo passo.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a href="{{ waLink }}" style="background:#E8232B;color:#fff;padding:15px 32px;font-size:16px;font-weight:500" style-hover="background:#ff4d54;color:#fff">Enviar pelo WhatsApp →</a>
+        <a href="{{ mailLink }}" style="border:1px solid rgba(245,244,240,.3);color:#F5F4F0;padding:14px 28px;font-size:16px" style-hover="border-color:#F5F4F0;color:#F5F4F0">Enviar por e-mail</a>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</div>
+
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0B0B0C"></rect><text x="50" y="47" font-family="sans-serif" font-weight="700" font-size="20" fill="#F5F4F0" text-anchor="middle">BBM</text><text x="50" y="68" font-family="sans-serif" font-weight="500" font-size="14" fill="#E8232B" text-anchor="middle">space</text></svg></template></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1100}, &quot;whatsappNumber&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contato&quot;}, &quot;email&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;contato@bbmspace.com&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contato&quot;}}">
+class Component extends DCLogic {
+  state = { step: 0, submitted: false, error: '', f: { nome:'', empresa:'', segmento:'', whatsapp:'', instagram:'', momento:'', faturamento:'', investimento:'', desafio:'', inicio:'' } };
+  setF(k) { return (e) => this.setState(s => ({ error:'', f: { ...s.f, [k]: e.target.value } })); }
+  opts(k, labels) {
+    return labels.map(label => {
+      const sel = this.state.f[k] === label;
+      return {
+        label,
+        pick: () => this.setState(s => ({ error:'', f: { ...s.f, [k]: label } })),
+        border: sel ? '#E8232B' : 'rgba(245,244,240,.25)',
+        bg: sel ? 'rgba(232,35,43,.14)' : 'transparent',
+        color: sel ? '#F5F4F0' : 'rgba(245,244,240,.75)',
+      };
+    });
+  }
+  renderVals() {
+    const { step, submitted, error, f } = this.state;
+    const reqs = [
+      () => f.nome && f.empresa && f.whatsapp ? '' : 'Preencha nome, empresa e WhatsApp pra continuar.',
+      () => f.momento && f.faturamento ? '' : 'Selecione o momento da marca e o faturamento.',
+      () => f.desafio && f.inicio ? '' : 'Conte o desafio e escolha quando quer começar.',
+    ];
+    const summary = `APLICACAO BBM space%0A%0ANome: ${encodeURIComponent(f.nome)}%0AEmpresa: ${encodeURIComponent(f.empresa)}%0ASegmento: ${encodeURIComponent(f.segmento)}%0AWhatsApp: ${encodeURIComponent(f.whatsapp)}%0AInstagram/site: ${encodeURIComponent(f.instagram)}%0AMomento: ${encodeURIComponent(f.momento)}%0AFaturamento: ${encodeURIComponent(f.faturamento)}%0AInvestimento atual: ${encodeURIComponent(f.investimento)}%0ADesafio: ${encodeURIComponent(f.desafio)}%0AInicio: ${encodeURIComponent(f.inicio)}`;
+    const waNum = (this.props.whatsappNumber ?? '').replace(/\D/g, '');
+    return {
+      f,
+      notSubmitted: !submitted, submitted,
+      isStep1: step === 0, isStep2: step === 1, isStep3: step === 2,
+      canBack: step > 0, noBack: step === 0,
+      stepLabel: ['ETAPA 01 DE 03', 'ETAPA 02 DE 03', 'ETAPA 03 DE 03'][step],
+      stepPct: ['33%', '66%', '100%'][step],
+      stepSegs: [0,1,2].map(i => ({ bg: i <= step ? '#E8232B' : 'rgba(245,244,240,.12)' })),
+      nextLabel: step < 2 ? 'Continuar →' : 'Enviar aplicação',
+      showError: !!error, errorMsg: error,
+      setNome: this.setF('nome'), setEmpresa: this.setF('empresa'), setSegmento: this.setF('segmento'),
+      setWhatsapp: this.setF('whatsapp'), setInstagram: this.setF('instagram'), setDesafio: this.setF('desafio'),
+      momentoOpts: this.opts('momento', ['Estou começando agora', 'Tenho marca, mas sem posicionamento claro', 'Já invisto em marketing sem o retorno esperado']),
+      faturamentoOpts: this.opts('faturamento', ['Até R$ 10 mil/mês', 'R$ 10 a 50 mil/mês', 'R$ 50 a 200 mil/mês', 'Acima de R$ 200 mil/mês']),
+      investimentoOpts: this.opts('investimento', ['Ainda não invisto', 'Até R$ 3 mil/mês', 'Acima de R$ 3 mil/mês']),
+      inicioOpts: this.opts('inicio', ['Imediato', 'Nos próximos 30 dias', 'Ainda explorando']),
+      back: () => this.setState(s => ({ step: Math.max(0, s.step - 1), error: '' })),
+      next: () => {
+        const err = reqs[step]();
+        if (err) return this.setState({ error: err });
+        if (step < 2) this.setState(s => ({ step: s.step + 1 }));
+        else this.setState({ submitted: true });
+      },
+      firstName: (f.nome || '').split(' ')[0] || 'piloto',
+      waLink: waNum ? `https://wa.me/${waNum}?text=${summary}` : `https://wa.me/?text=${summary}`,
+      mailLink: `mailto:${this.props.email ?? 'contato@bbmspace.com'}?subject=${encodeURIComponent('Aplicação BBM space - ' + f.empresa)}&body=${summary}`,
+    };
+  }
+}
+</script>
+</body>
+</html>

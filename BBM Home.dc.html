@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#0B0B0C;font-family:'Space Grotesk',sans-serif}a{color:#E8232B;text-decoration:none}a:hover{color:#ff4d54}::selection{background:#E8232B;color:#fff}@keyframes blinkseg{0%,49%{opacity:1}50%,100%{opacity:.15}}</style></helmet>
+
+<div style="background:#0B0B0C;color:#F5F4F0;min-height:100vh" data-screen-label="Home">
+
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:22px 48px;border-bottom:1px solid rgba(245,244,240,.12);max-width:1280px;margin:0 auto;box-sizing:border-box">
+  <div style="display:flex;align-items:baseline;gap:2px;font-weight:700;font-size:20px;letter-spacing:.02em">BBM<span style="color:#E8232B;font-weight:500">space</span></div>
+  <div style="display:flex;align-items:center;gap:36px;font-size:14px;letter-spacing:.04em">
+    <a href="#metodo" style="color:#F5F4F0" style-hover="color:#E8232B">Método</a>
+    <a href="#servicos" style="color:#F5F4F0" style-hover="color:#E8232B">Serviços</a>
+    <a href="#sobre" style="color:#F5F4F0" style-hover="color:#E8232B">Sobre</a>
+    <a href="#contato" style="color:#F5F4F0" style-hover="color:#E8232B">Contato</a>
+    <a href="BBM%20Aplicacao.dc.html" style="border:1px solid #E8232B;color:#E8232B;padding:9px 22px;font-weight:500" style-hover="background:#E8232B;color:#fff">Aplicar</a>
+  </div>
+</nav>
+
+<header style="max-width:1280px;margin:0 auto;padding:96px 48px 110px;box-sizing:border-box;display:grid;grid-template-columns:1.25fr .75fr;gap:72px;align-items:center">
+  <div style="position:relative;padding:8px 0 8px 28px">
+    <div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid #E8232B;border-left:2px solid #E8232B"></div>
+    <div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid #E8232B;border-left:2px solid #E8232B"></div>
+    <div style="font-size:13px;letter-spacing:.28em;color:rgba(245,244,240,.55);text-transform:uppercase;margin-bottom:22px">// Soluções digitais para sua empresa</div>
+    <h1 style="margin:0 0 24px;font-size:76px;line-height:.98;font-weight:700;letter-spacing:-.02em;text-wrap:balance">Antes do marketing, vem a <span style="color:#E8232B">base</span>.</h1>
+    <p style="margin:0 0 36px;font-size:19px;line-height:1.55;color:rgba(245,244,240,.72);max-width:560px;text-wrap:pretty">Estruturamos o posicionamento da sua marca antes de investir em tráfego. Na prática: você economiza, ganha autoridade e conquista o cliente certo, não o curioso.</p>
+    <div style="display:flex;gap:16px;align-items:center">
+      <a href="BBM%20Aplicacao.dc.html" style="background:#E8232B;color:#fff;padding:16px 34px;font-size:16px;font-weight:500;letter-spacing:.02em" style-hover="background:#ff4d54;color:#fff">Iniciar aplicação →</a>
+      <a href="#metodo" style="border:1px solid rgba(245,244,240,.3);color:#F5F4F0;padding:15px 30px;font-size:16px" style-hover="border-color:#F5F4F0;color:#F5F4F0">Conhecer o método</a>
+    </div>
+  </div>
+  <div style="position:relative;border:1px solid rgba(245,244,240,.16);padding:30px 28px 26px;background:rgba(245,244,240,.03)">
+    <div style="position:absolute;top:-1px;right:-1px;width:16px;height:16px;border-top:2px solid #E8232B;border-right:2px solid #E8232B"></div>
+    <div style="position:absolute;bottom:-1px;left:-1px;width:16px;height:16px;border-bottom:2px solid #E8232B;border-left:2px solid #E8232B"></div>
+    <div style="font-size:12px;letter-spacing:.24em;color:rgba(245,244,240,.5);margin-bottom:20px">STATUS DA MARCA / DIAGNÓSTICO</div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <sc-for list="{{ statusRows }}" as="r" hint-placeholder-count="3">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;letter-spacing:.08em;margin-bottom:7px"><span>{{ r.label }}</span><span style="color:#E8232B;font-weight:500">{{ r.pct }}</span></div>
+          <div style="border:1px solid rgba(245,244,240,.35);height:16px;display:flex;gap:3px;padding:3px" aria-hidden="true">{{ r.segs }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:22px;padding-top:16px;border-top:1px dashed rgba(245,244,240,.18);font-size:12.5px;line-height:1.5;color:rgba(245,244,240,.55)">A maioria das empresas investe em tráfego com a base incompleta. É aqui que o dinheiro vaza.</div>
+  </div>
+</header>
+
+<section style="background:#F5F4F0;color:#141416">
+  <div style="max-width:1280px;margin:0 auto;padding:100px 48px;box-sizing:border-box">
+    <div style="font-size:13px;letter-spacing:.28em;color:#E8232B;text-transform:uppercase;margin-bottom:18px">// O problema</div>
+    <h2 style="margin:0 0 56px;font-size:44px;line-height:1.08;font-weight:700;letter-spacing:-.01em;max-width:720px;text-wrap:balance">Mais clientes não é a meta. O cliente certo é.</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+      <div style="border:1px solid rgba(20,20,22,.18);padding:38px 36px;background:#fff">
+        <div style="font-size:12px;letter-spacing:.22em;color:rgba(20,20,22,.45);margin-bottom:14px">O QUE TODA AGÊNCIA PROMETE</div>
+        <div style="font-size:30px;font-weight:700;text-decoration:line-through;color:rgba(20,20,22,.4);margin-bottom:14px">Muitos clientes</div>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(20,20,22,.65)">Volume de leads curiosos que negociam preço, tomam seu tempo e não fecham. Sua energia gasta com a pessoa errada.</p>
+      </div>
+      <div style="border-top:3px solid #E8232B;padding:38px 36px;background:#141416;color:#F5F4F0">
+        <div style="font-size:12px;letter-spacing:.22em;color:#E8232B;margin-bottom:14px">O QUE A BBM space ENTREGA</div>
+        <div style="font-size:30px;font-weight:700;margin-bottom:14px">O cliente certo</div>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(245,244,240,.72)">Com a base e o posicionamento estruturados, sua comunicação eleva o nível de consciência do público — e atrai quem está pronto pra comprar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="metodo" style="background:#F5F4F0;color:#141416">
+  <div style="max-width:1280px;margin:0 auto;padding:20px 48px 110px;box-sizing:border-box">
+    <div style="font-size:13px;letter-spacing:.28em;color:#E8232B;text-transform:uppercase;margin-bottom:18px">// O mecanismo</div>
+    <h2 style="margin:0 0 12px;font-size:44px;font-weight:700;letter-spacing:-.01em">Método BBM</h2>
+    <p style="margin:0 0 52px;font-size:18px;color:rgba(20,20,22,.6)">Coloque sua marca no mundo, nesta ordem.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+        <div style="position:relative;border:1px solid rgba(20,20,22,.18);background:#fff;padding:34px 30px">
+          <div style="position:absolute;top:-1px;left:-1px;width:14px;height:14px;border-top:2px solid #E8232B;border-left:2px solid #E8232B"></div>
+          <div style="font-size:52px;font-weight:700;color:#E8232B;line-height:1;margin-bottom:18px">{{ s.num }}</div>
+          <div style="font-size:22px;font-weight:700;letter-spacing:.04em;margin-bottom:10px">{{ s.title }}</div>
+          <p style="margin:0;font-size:15.5px;line-height:1.6;color:rgba(20,20,22,.65)">{{ s.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" style="border-top:1px solid rgba(245,244,240,.12)">
+  <div style="max-width:1280px;margin:0 auto;padding:100px 48px;box-sizing:border-box">
+    <div style="font-size:13px;letter-spacing:.28em;color:#E8232B;text-transform:uppercase;margin-bottom:18px">// Serviços</div>
+    <h2 style="margin:0 0 52px;font-size:44px;font-weight:700;color:#F5F4F0;letter-spacing:-.01em">O que construímos com você</h2>
+    <div style="display:flex;flex-direction:column">
+      <sc-for list="{{ services }}" as="sv" hint-placeholder-count="5">
+        <a href="#aplicar" style="display:grid;grid-template-columns:80px 1fr 1.2fr 40px;align-items:center;gap:24px;padding:26px 8px;border-top:1px solid rgba(245,244,240,.14);color:#F5F4F0" style-hover="background:rgba(245,244,240,.05);color:#F5F4F0">
+          <span style="font-size:15px;color:#E8232B;letter-spacing:.1em">{{ sv.num }}</span>
+          <span style="font-size:24px;font-weight:700">{{ sv.name }}</span>
+          <span style="font-size:15px;color:rgba(245,244,240,.55);line-height:1.5">{{ sv.desc }}</span>
+          <span style="font-size:22px;color:#E8232B">→</span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" style="position:relative;background:#0B0B0C url('uploads/nao_quero_esse_oculos_quero_202607051258.jpeg') center/cover no-repeat">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.72) 45%,rgba(11,11,12,.25) 100%)"></div>
+  <div style="position:relative;max-width:1280px;margin:0 auto;padding:150px 48px;box-sizing:border-box">
+    <div style="max-width:560px">
+      <div style="font-size:13px;letter-spacing:.28em;color:#E8232B;text-transform:uppercase;margin-bottom:18px">// Quem guia a missão</div>
+      <h2 style="margin:0 0 18px;font-size:42px;font-weight:700;letter-spacing:-.01em;color:#F5F4F0">Gabriel Evangelista</h2>
+      <p style="margin:0 0 18px;font-size:17px;line-height:1.65;color:rgba(245,244,240,.8);text-wrap:pretty">Fundador da BBM space. Big Business Mindset: a mentalidade de grandes negócios aplicada a empresas que querem crescer com direção, atingindo as pessoas certas em vez do maior número de pessoas.</p>
+      <a href="https://instagram.com/gabrieloevangelista" style="font-size:15px;font-weight:500;letter-spacing:.04em">@gabrieloevangelista →</a>
+    </div>
+  </div>
+</section>
+
+<section id="aplicar" style="border-top:1px solid rgba(245,244,240,.12)">
+  <div style="max-width:1280px;margin:0 auto;padding:110px 48px;box-sizing:border-box;text-align:center">
+    <div style="font-size:13px;letter-spacing:.28em;color:rgba(245,244,240,.5);text-transform:uppercase;margin-bottom:20px">PRÓXIMA ETAPA: APLICAÇÃO</div>
+    <h2 style="margin:0 auto 20px;font-size:54px;font-weight:700;color:#F5F4F0;letter-spacing:-.02em;max-width:760px;line-height:1.05;text-wrap:balance">Pronto pra conquistar o cliente certo?</h2>
+    <p style="margin:0 auto 40px;font-size:18px;color:rgba(245,244,240,.65);max-width:560px;line-height:1.6">A aplicação leva 2 minutos. Ela existe pra garantir que a gente trabalhe apenas com quem está pronto pra construir a base.</p>
+    <a href="BBM%20Aplicacao.dc.html" style="display:inline-block;background:#E8232B;color:#fff;padding:18px 46px;font-size:17px;font-weight:500;letter-spacing:.02em" style-hover="background:#ff4d54;color:#fff">Preencher aplicação →</a>
+  </div>
+</section>
+
+<footer id="contato" style="border-top:1px solid rgba(245,244,240,.12)">
+  <div style="max-width:1280px;margin:0 auto;padding:56px 48px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+    <div style="display:flex;align-items:baseline;gap:2px;font-weight:700;font-size:18px;color:#F5F4F0">BBM<span style="color:#E8232B;font-weight:500">space</span></div>
+    <div style="display:flex;gap:32px;font-size:14.5px;letter-spacing:.03em">
+      <a href="https://wa.me/" style="color:rgba(245,244,240,.7)" style-hover="color:#E8232B">WhatsApp</a>
+      <a href="https://instagram.com/gabrieloevangelista" style="color:rgba(245,244,240,.7)" style-hover="color:#E8232B">Instagram</a>
+      <a href="mailto:contato@bbmspace.com" style="color:rgba(245,244,240,.7)" style-hover="color:#E8232B">contato@bbmspace.com</a>
+    </div>
+    <div style="font-size:13px;color:rgba(245,244,240,.4)">© 2026 BBM space · Soluções digitais para sua empresa</div>
+  </div>
+</footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440}}">
+class Component extends DCLogic {
+  renderVals() {
+    const seg = (on, i) => React.createElement('span', {key: i, style: {flex: 1, background: on ? '#E8232B' : 'rgba(245,244,240,.12)', animation: on === 'blink' ? 'blinkseg 1s steps(1) infinite' : 'none', ...(on === 'blink' ? {background:'#E8232B'} : {})}});
+    const mkSegs = (filled, total) => React.createElement('div', {style:{display:'flex',gap:'3px',flex:1}}, Array.from({length: total}, (_, i) => seg(i < filled ? (i === filled-1 ? 'blink' : true) : false, i)));
+    return {
+      statusRows: [
+        {label: 'POSICIONAMENTO', pct: '35%', segs: mkSegs(7, 20)},
+        {label: 'IDENTIDADE', pct: '50%', segs: mkSegs(10, 20)},
+        {label: 'TRÁFEGO CERTO', pct: '20%', segs: mkSegs(4, 20)},
+      ],
+      steps: [
+        {num: '01', title: 'BASE', desc: 'Diagnóstico completo e posicionamento. Definimos promessa, diferencial e a mensagem que fala só com o seu cliente ideal.'},
+        {num: '02', title: 'MARCA', desc: 'Identidade visual e presença digital coerentes com o posicionamento. Sua marca ganha corpo e autoridade.'},
+        {num: '03', title: 'MUNDO', desc: 'Tráfego, conteúdo e marketing para o público certo, elevando o nível de consciência de quem ainda não está pronto.'},
+      ],
+      services: [
+        {num: '01', name: 'Posicionamento & estratégia', desc: 'A base de tudo: diagnóstico, promessa, diferencial e plano de comunicação.'},
+        {num: '02', name: 'Identidade visual', desc: 'Branding completo pra sua marca ser reconhecida e respeitada.'},
+        {num: '03', name: 'Sites & landing pages', desc: 'Páginas que convertem porque falam com o cliente certo.'},
+        {num: '04', name: 'Tráfego pago', desc: 'Investimento direcionado, sem queimar verba com curiosos.'},
+        {num: '05', name: 'Social media & conteúdo', desc: 'Conteúdo que eleva a consciência do público até ele virar o cliente certo.'},
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
