@@ -354,7 +354,7 @@ export default async function ServicoPage({ params }: { params: Promise<{ slug: 
               WhatsApp
             </a>
             <a
-              href="https://instagram.com/gabrieloevangelista"
+              href="https://www.instagram.com/bbmspace"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[rgba(245,244,240,0.7)] hover:text-[#E8232B] transition-colors"

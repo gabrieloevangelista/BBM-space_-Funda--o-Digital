@@ -96,6 +96,7 @@ const jsonLd = [
       "Social Media & Conteúdo de Autoridade"
     ],
     "sameAs": [
+      "https://www.instagram.com/bbmspace",
       "https://instagram.com/gabrieloevangelista"
     ],
     "offers": [

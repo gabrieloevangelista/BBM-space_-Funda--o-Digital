@@ -83,13 +83,12 @@ function StatusProgressBar({ filled, total = 20 }: { filled: number; total?: num
         return (
           <span
             key={i}
-            className={`h-full flex-1 transition-all duration-300 ${
-              isLastFilled
-                ? "bg-[#E8232B] blink-seg"
-                : isFilled
+            className={`h-full flex-1 transition-all duration-300 ${isLastFilled
+              ? "bg-[#E8232B] blink-seg"
+              : isFilled
                 ? "bg-[#E8232B]"
                 : "bg-[rgba(245,244,240,0.12)]"
-            }`}
+              }`}
           />
         );
       })}
@@ -284,18 +283,23 @@ export default function HomeClient() {
 
       {/* Hero Header */}
       <header className="max-w-[1280px] mx-auto px-6 md:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-12 lg:gap-16 items-center box-border">
-        <div className="relative py-2 pl-7">
-          <div className="absolute top-0 left-0 w-[18px] h-[18px] border-t-2 border-l-2 border-[#E8232B]"></div>
-          <div className="absolute bottom-0 left-0 w-[18px] h-[18px] border-b-2 border-l-2 border-[#E8232B]"></div>
-          <div className="text-xs md:text-sm tracking-[0.28em] text-[rgba(245,244,240,0.55)] uppercase mb-[22px]">
-            {"// Soluções digitais para sua empresa"}
+        <div className="relative py-3 pl-8">
+          {/* Red Corner Brackets */}
+          <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-[#E8232B]"></div>
+          <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-[#E8232B]"></div>
+
+          <div className="text-xs md:text-sm tracking-[0.28em] text-[rgba(245,244,240,0.55)] uppercase mb-6 font-mono">
+            {"// SOLUÇÕES DIGITAIS PARA SUA EMPRESA"}
           </div>
-          <h1 className="margin-0 mb-6 text-5xl md:text-7xl lg:text-[76px] leading-[0.98] font-bold tracking-[-0.02em] text-wrap-balance hero-animate-title">
+
+          <h1 className="margin-0 mb-7 text-4xl sm:text-6xl md:text-7xl lg:text-[76px] leading-[1.02] font-bold tracking-[-0.03em] max-w-[720px] hero-animate-title">
             Antes do marketing, vem a <span className="text-[#E8232B]">base</span>.
           </h1>
-          <p className="margin-0 mb-9 text-base md:text-[19px] leading-[1.55] text-[rgba(245,244,240,0.72)] max-w-[560px] text-wrap-pretty hero-animate-desc">
+
+          <p className="margin-0 mb-9 text-base md:text-[19px] leading-[1.6] text-[rgba(245,244,240,0.72)] max-w-[560px] text-wrap-pretty hero-animate-desc font-normal">
             Estruturamos o posicionamento da sua marca antes de investir em tráfego. Na prática: você economiza, ganha autoridade e conquista o cliente certo, não o curioso.
           </p>
+
           <div className="flex flex-col sm:flex-row gap-4 items-center hero-animate-actions w-full">
             <Link
               href="/aplicar"
@@ -705,8 +709,8 @@ export default function HomeClient() {
               ].map((faq, idx) => {
                 const isOpen = activeFaq === idx;
                 return (
-                  <div 
-                    key={idx} 
+                  <div
+                    key={idx}
                     className="border border-[rgba(245,244,240,0.12)] bg-[rgba(245,244,240,0.01)] scroll-animate-faq transition-colors duration-300 hover:bg-[rgba(245,244,240,0.02)]"
                   >
                     <button
@@ -716,19 +720,17 @@ export default function HomeClient() {
                       <h3 className="text-base md:text-lg font-bold text-white group-hover:text-[#E8232B] transition-colors pr-4">
                         {faq.q}
                       </h3>
-                      <span 
-                        className={`text-xl md:text-2xl font-light text-[rgba(245,244,240,0.4)] transition-transform duration-300 ${
-                          isOpen ? "rotate-45 text-[#E8232B]" : ""
-                        }`}
+                      <span
+                        className={`text-xl md:text-2xl font-light text-[rgba(245,244,240,0.4)] transition-transform duration-300 ${isOpen ? "rotate-45 text-[#E8232B]" : ""
+                          }`}
                         aria-hidden="true"
                       >
                         +
                       </span>
                     </button>
-                    <div 
-                      className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                        isOpen ? "max-h-[300px] border-t border-[rgba(245,244,240,0.08)] opacity-100" : "max-h-0 opacity-0"
-                      }`}
+                    <div
+                      className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[300px] border-t border-[rgba(245,244,240,0.08)] opacity-100" : "max-h-0 opacity-0"
+                        }`}
                     >
                       <div className="p-6 md:p-8 pt-4 md:pt-4">
                         <p className="margin-0 text-sm md:text-[14.5px] leading-relaxed text-[rgba(245,244,240,0.65)] font-sans">
@@ -787,7 +789,7 @@ export default function HomeClient() {
               WhatsApp
             </a>
             <a
-              href="https://instagram.com/gabrieloevangelista"
+              href="https://www.instagram.com/bbmspace"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[rgba(245,244,240,0.7)] hover:text-[#E8232B] transition-colors"
