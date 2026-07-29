@@ -376,7 +376,7 @@ export default function HomeClient() {
                   O cliente certo
                 </div>
                 <p className="margin-0 text-sm md:text-base leading-relaxed text-[rgba(245,244,240,0.72)]">
-                  Com a base e o posicionamento estruturados, sua comunicação eleva o nível de consciência do público — e atrai quem está pronto pra comprar.
+                  Com a base e o posicionamento estruturados, sua comunicação eleva o nível de consciência do público e atrai quem está pronto pra comprar.
                 </p>
               </div>
             </div>
