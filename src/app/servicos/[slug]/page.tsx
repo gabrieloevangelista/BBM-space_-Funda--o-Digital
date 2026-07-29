@@ -99,6 +99,31 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${service.name} · Detalhamento Técnico · BBM space`,
     description: service.tagline,
+    alternates: {
+      canonical: `https://bbmspace.com/servicos/${slug}`,
+    },
+    openGraph: {
+      title: `${service.name} · Detalhamento Técnico · BBM space`,
+      description: service.tagline,
+      url: `https://bbmspace.com/servicos/${slug}`,
+      siteName: "BBM space",
+      locale: "pt_BR",
+      type: "website",
+      images: [
+        {
+          url: "https://bbmspace.com/uploads/logo-desktop.png",
+          width: 1200,
+          height: 630,
+          alt: `${service.name} - BBM space`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${service.name} · Detalhamento Técnico · BBM space`,
+      description: service.tagline,
+      images: ["https://bbmspace.com/uploads/logo-desktop.png"],
+    },
   };
 }
 
@@ -110,8 +135,33 @@ export default async function ServicoPage({ params }: { params: Promise<{ slug: 
     notFound();
   }
 
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": service.name,
+    "description": service.tagline,
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "BBM space",
+      "image": "https://bbmspace.com/uploads/logo-desktop.png"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "BR"
+    },
+    "category": "Marketing Strategy & Branding Advisory",
+    "offers": {
+      "@type": "Offer",
+      "description": service.meta
+    }
+  };
+
   return (
     <div className="bg-[#0B0B0C] text-[#F5F4F0] min-h-screen selection:bg-[#E8232B] selection:text-white flex flex-col justify-between">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       <div>
         {/* Navigation */}
         <nav className="border-b border-[rgba(245,244,240,0.12)] max-w-[1280px] mx-auto px-6 md:px-12 py-[22px] flex items-center justify-between box-border">
